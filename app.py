@@ -133,7 +133,8 @@ with col_right:
     st.link_button("3.2. Калькулятор дози (Аварія на АЕС)", "https://sergsh1125-dotcom.github.io/radiation-doza/")
     st.link_button("3.3. Допустимий час опромінення", "https://sergsh1125-dotcom.github.io/calculator-time/")
     st.link_button("3.4. Розрахунок сил РХБ захисту", "https://calculation-of-forces-cbrn-gszhfj4tybcjt6uwwgsx4z.streamlit.app/")
-
+    st.link_button("3.5. Калькулятор визначення часу перебування рятувальників у ЗІЗ", "https://sergsh1125-dotcom.github.io/duration-of-work-in-personal-protective-equipment/")
+    
     st.markdown('<p class="module-header">МОДУЛЬ 4. ДОВІДКА</p>', unsafe_allow_html=True)
     st.link_button("4.1. Укргідрометеоцентр", "https://www.meteo.gov.ua/")
     st.link_button("4.2. Нормативно-правова база РХЗ", "https://dsns.gov.ua/zakonodavstvo/perelik-normativno-pravovix-dokumentiv-shho-reglamentuyut-diyalnist-pidrozdiliv-dsns-ukrayini/upravlinnia-organizaciyi-radiaciinogo-ximicnogo-ta-biologicnogo-zaxistu")
