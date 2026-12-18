@@ -333,12 +333,12 @@
         return meters >= 1000 ? (meters / 1000).toFixed(2) + " км" : Math.round(meters) + " м";
     }
 
-    // --- ІНІЦІАЛІЗАЦІЯ КАРТИ ТА ШАРІВ ---
+   // --- ІНІЦІАЛІЗАЦІЯ КАРТИ ТА ШАРІВ ---
     let map = L.map('map', { zoomControl: true }).setView([48.3, 31.1], 6);
 
-    let osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    let esriStreetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 19,
-        attribution: '© OpenStreetMap'
+        attribution: 'Tiles © Esri'
     }).addTo(map);
 
     let satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -347,13 +347,9 @@
     });
 
     L.control.layers({
-        "Схема (OSM)": osmLayer,
+        "Схема (Esri)": esriStreetLayer,
         "Супутник": satelliteLayer
     }, null, { position: 'topright' }).addTo(map);
-
-    let drawnItems = new L.FeatureGroup().addTo(map);
-    let markersGroup = L.layerGroup().addTo(map);
-
     // --- НАЛАШТУВАННЯ GEOMAN ---
     map.pm.addControls({
         position: 'topleft',
