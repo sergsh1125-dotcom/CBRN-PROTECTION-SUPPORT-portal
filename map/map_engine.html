@@ -839,6 +839,17 @@ function exportHTML() {
     // 1. Створюємо копію документа для збереження
     let docCopy = document.documentElement.cloneNode(true);
 
+    // Прибираємо/підміняємо згадки OSM у клонованому DOM, щоб уникнути 403 при відкритті
+    docCopy.querySelectorAll('img[src*="openstreetmap.org"]').forEach(el => el.remove());
+    docCopy.querySelectorAll('script').forEach(script => {
+        if (script.textContent && script.textContent.includes('tile.openstreetmap.org')) {
+            script.textContent = script.textContent.replaceAll(
+                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+            );
+        }
+    });
+
     // 2. ВШИВАЄМО ПОТОЧНУ ОБСТАНОВКУ (зберігаємо всі об'єкти, знаки, еліпси)
     let stateJson = JSON.stringify(state);
     let embeddedStateScript = docCopy.querySelector('#embedded-cbrn-state');
@@ -868,8 +879,8 @@ function exportHTML() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-}
-// --- ОНОВЛЕНО ЗЧИТУВАННЯ СТАНУ ПРИ СТАРТІ ---
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}// --- ОНОВЛЕНО ЗЧИТУВАННЯ СТАНУ ПРИ СТАРТІ ---
 function loadState() {
     // 1. Пріоритет: якщо файл містить вшиту обстановку (window.EMBEDDED_CBRN_STATE)
     if (window.EMBEDDED_CBRN_STATE) {
