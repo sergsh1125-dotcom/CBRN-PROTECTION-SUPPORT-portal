@@ -333,12 +333,12 @@
         return meters >= 1000 ? (meters / 1000).toFixed(2) + " км" : Math.round(meters) + " м";
     }
 
-   // --- ІНІЦІАЛІЗАЦІЯ КАРТИ ТА ШАРІВ ---
+    // --- ІНІЦІАЛІЗАЦІЯ КАРТИ ТА ШАРІВ ---
     let map = L.map('map', { zoomControl: true }).setView([48.3, 31.1], 6);
 
-    let esriStreetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    let osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: 'Tiles © Esri'
+        attribution: '© OpenStreetMap'
     }).addTo(map);
 
     let satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -347,9 +347,13 @@
     });
 
     L.control.layers({
-        "Схема (Esri)": esriStreetLayer,
+        "Схема (OSM)": osmLayer,
         "Супутник": satelliteLayer
     }, null, { position: 'topright' }).addTo(map);
+
+    let drawnItems = new L.FeatureGroup().addTo(map);
+    let markersGroup = L.layerGroup().addTo(map);
+
     // --- НАЛАШТУВАННЯ GEOMAN ---
     map.pm.addControls({
         position: 'topleft',
@@ -839,17 +843,6 @@ function exportHTML() {
     // 1. Створюємо копію документа для збереження
     let docCopy = document.documentElement.cloneNode(true);
 
-    // Прибираємо/підміняємо згадки OSM у клонованому DOM, щоб уникнути 403 при відкритті
-    docCopy.querySelectorAll('img[src*="openstreetmap.org"]').forEach(el => el.remove());
-    docCopy.querySelectorAll('script').forEach(script => {
-        if (script.textContent && script.textContent.includes('tile.openstreetmap.org')) {
-            script.textContent = script.textContent.replaceAll(
-                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
-            );
-        }
-    });
-
     // 2. ВШИВАЄМО ПОТОЧНУ ОБСТАНОВКУ (зберігаємо всі об'єкти, знаки, еліпси)
     let stateJson = JSON.stringify(state);
     let embeddedStateScript = docCopy.querySelector('#embedded-cbrn-state');
@@ -879,8 +872,8 @@ function exportHTML() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}// --- ОНОВЛЕНО ЗЧИТУВАННЯ СТАНУ ПРИ СТАРТІ ---
+}
+// --- ОНОВЛЕНО ЗЧИТУВАННЯ СТАНУ ПРИ СТАРТІ ---
 function loadState() {
     // 1. Пріоритет: якщо файл містить вшиту обстановку (window.EMBEDDED_CBRN_STATE)
     if (window.EMBEDDED_CBRN_STATE) {
