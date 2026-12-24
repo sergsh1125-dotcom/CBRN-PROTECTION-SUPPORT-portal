@@ -108,8 +108,8 @@ with col_left:
     st.link_button("1.5. Прогноз масштабів хім. аварії", "https://chemical-accident-prediction-xcxsiihdh5ctz3mzn7jtpt.streamlit.app/")
     st.link_button("1.6. Прогноз кількості постраждалих під час ядерного вибуху", "https://calculator-for-estimating-casualties-3c7gwnl4m3jjrxnnj3cpme.streamlit.app/")
     st.link_button("1.7. Карта РХБ обстановки", "https://map-obstanovka-vuvukyx4vwu9jrhuv68vcg.streamlit.app/")
-    st.link_button("1.7. Карта фактичної радіаційної обстановки", "https://radiation-situation-mt5eyizylhpa7sxaltawpk.streamlit.app/")
-    st.link_button("1.7. Карта фактичної хімічної обстановки", "https://chemical-map-dgtnhrsz7azy3epkzid2g2.streamlit.app/")
+    st.link_button("1.8. Карта фактичної радіаційної обстановки", "https://radiation-situation-mt5eyizylhpa7sxaltawpk.streamlit.app/")
+    st.link_button("1.9. Карта фактичної хімічної обстановки", "https://chemical-map-dgtnhrsz7azy3epkzid2g2.streamlit.app/")
     
     st.markdown('<p class="module-header">МОДУЛЬ 2. БАЗИ ДАНИХ</p>', unsafe_allow_html=True)
     st.link_button("2.1. Аварійні картки НХР", "https://sergsh1125-dotcom.github.io/emergency-cards/")
