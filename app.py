@@ -102,7 +102,7 @@ col_left, col_center, col_right = st.columns([1.3, 4.4, 1.3])
 with col_left:
     st.markdown('<p class="module-header">МОДУЛЬ 1. РХБ ОБСТАНОВКА</p>', unsafe_allow_html=True)
     st.link_button("1.1. Карта радіаційного моніторингу (SaveEcoBot)", "https://www.saveecobot.com/radiation-maps")
-    st.link_button("1.2. Карта радіаційного моніторингу Укргідромету", "https://www.meteo.gov.ua/#RADIO")
+    st.link_button("1.2. Карта радіаційного моніторингу Укргідрометцентру", "https://www.meteo.gov.ua/#RADIO")
     st.link_button("1.3. Прогноз масштабів хім. аварії (forecast)", "http://forecast.inf.ua/")
     st.link_button("1.4. Прогноз масштабів хім. аварії", "https://chemical-accident-prediction-xcxsiihdh5ctz3mzn7jtpt.streamlit.app/")
     st.link_button("1.5. Прогноз кількості постраждалих під час ядерного вибуху", "https://calculator-for-estimating-casualties-3c7gwnl4m3jjrxnnj3cpme.streamlit.app/")
@@ -136,7 +136,7 @@ with col_right:
     st.link_button("3.5. Калькулятор визначення часу перебування рятувальників у ЗІЗ", "https://sergsh1125-dotcom.github.io/duration-of-work-in-personal-protective-equipment/")
     
     st.markdown('<p class="module-header">МОДУЛЬ 4. ДОВІДКА</p>', unsafe_allow_html=True)
-    st.link_button("4.1. Укргідрометеоцентр", "https://www.meteo.gov.ua/")
+    st.link_button("4.1. Прогноз погоди - Укргідрометеоцентр", "https://www.meteo.gov.ua/")
     st.link_button("4.2. Нормативно-правова база РХЗ", "https://dsns.gov.ua/zakonodavstvo/perelik-normativno-pravovix-dokumentiv-shho-reglamentuyut-diyalnist-pidrozdiliv-dsns-ukrayini/upravlinnia-organizaciyi-radiaciinogo-ximicnogo-ta-biologicnogo-zaxistu")
     st.link_button("4.3. СОП 1.1/РХБЗ: Демеркуризація\nСОП 1.2: Дії підрозділів при НС з НХР", "https://kyiv.dsns.gov.ua/navchalniy-centr-gu/sluzhbova-pidgotovka/normativno-pravovi-akti")
 
